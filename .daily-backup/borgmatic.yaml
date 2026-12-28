@@ -1,0 +1,78 @@
+constants:
+  backup_root: /Users/rory/.daily-backup
+
+# The repository address is kept out of the public repo.
+repositories: !include /Users/rory/.daily-backup/repositories.yaml
+
+local_path: /opt/homebrew/bin/borg
+remote_path: borg14
+
+encryption_passcommand: security find-generic-password -a rory -s borg-passphrase -w
+
+patterns_from:
+  - "{backup_root}/borg-exclude"
+
+compression: auto,zstd,6
+
+archive_name_format: "{hostname}-{now:%Y%m%d-%H%M%S}"
+match_archives: "sh:{hostname}-*"
+
+keep_daily: 7
+keep_weekly: 4
+keep_monthly: 3
+keep_yearly: 1
+
+compact_threshold: 0
+
+checks:
+  - name: repository
+    frequency: 1 week
+    only_run_on:
+      - Saturday
+      - Sunday
+  - name: data
+    frequency: 1 month
+    only_run_on:
+      - Saturday
+      - Sunday
+  - name: extract
+    frequency: 1 month
+    only_run_on:
+      - Saturday
+      - Sunday
+  - name: spot
+    frequency: 2 weeks
+    only_run_on:
+      - Saturday
+      - Sunday
+    count_tolerance_percentage: 15
+    data_sample_percentage: 1
+    data_tolerance_percentage: 0.5
+
+lock_wait: 60
+
+borg_exit_codes:
+  - code: 105
+    treat_as: error
+
+relocated_repo_access_is_ok: true
+
+pushover:
+  token: "{credential file /Users/rory/.daily-backup/pushover-token}"
+  user: "{credential file /Users/rory/.daily-backup/pushover-user}"
+  finish:
+    message: The backup job has finished.
+    title: Backup job finished.
+    priority: 0
+  fail:
+    message: The backup job has failed.
+    title: Backup job failed.
+    priority: 0
+  states:
+    - finish
+    - fail
+
+# Consistent dump of the Messages history, in addition to the raw files.
+sqlite_databases:
+  - name: messages
+    path: /Users/rory/Library/Messages/chat.db
