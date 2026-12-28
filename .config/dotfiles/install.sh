@@ -92,6 +92,10 @@ brew list --cask macfuse >/dev/null 2>&1 || brew install --cask macfuse ||
 brew bundle install --file="$HOME/.config/homebrew/Brewfile" ||
   print -ru2 -- 'Warning: some Brewfile entries failed. Rerun this script after fixing them.'
 
+# Homebrew can leave share group-writable, which makes compinit warn.
+chmod go-w "$brew_prefix/share" ||
+  print -ru2 -- "Warning: could not remove group write access from $brew_prefix/share."
+
 # Restore the tracked global tools and their zsh completion links.
 zsh "$HOME/.config/dotfiles/sync-pixi.zsh" ||
   print -ru2 -- 'Warning: Pixi tools were not restored. Rerun sync-pixi.zsh later.'
