@@ -11,6 +11,8 @@ brew "python@3.15"
 brew "borgmatic"
 # Cross-platform make
 brew "cmake"
+# Create and run Linux containers using lightweight virtual machines
+brew "container"
 # Diff that understands syntax
 brew "difftastic"
 # GNU internationalization (i18n) and localization (l10n) library
@@ -46,7 +48,7 @@ brew "imap-backup"
 # Next-gen compiler infrastructure
 brew "llvm"
 # Syntax-aware git merge driver
-brew "mergiraf", args: ["HEAD"]
+brew "mergiraf"
 # Deep clean and optimize your Mac
 brew "mole"
 # Open-source, cross-platform JavaScript runtime environment
@@ -65,6 +67,8 @@ brew "sevenzip"
 brew "skills"
 # Official tldr client written in Rust
 brew "tlrc"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Fish-like fast/unobtrusive autosuggestions for zsh
@@ -75,14 +79,14 @@ brew "zsh-completions"
 brew "zsh-syntax-highlighting"
 # Deduplicating archiver with compression and authenticated encryption
 brew "borgbackup/tap/borgbackup-fuse"
-# OpenAI's official ChatGPT desktop app
-cask "chatgpt"
+# Open source desktop password manager with encrypted vault and autofilling
+cask "bitwarden"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
+# Anthropic's AI agent desktop app
+cask "claude-duet"
 # Web browser
 cask "firefox"
 # Desktop client for GitHub repositories
@@ -91,20 +95,18 @@ cask "github"
 cask "google-drive"
 # Web browser
 cask "ladybird"
-# Audible audiobook manager and liberator
-cask "libation"
 # File system integration
 cask "macfuse"
 # Visual diff and merge tool
 cask "meld"
 # Free and open-source RSS reader
 cask "netnewswire@beta"
-# Knowledge base that works on top of a local folder of plain text Markdown files
-cask "obsidian"
 # Local-first alternative to Logitech Options+ for HID++ devices
 cask "openlogi"
 # Data science IDE
 cask "positron"
+# All-in-one bookmark manager
+cask "raindropio"
 # Control your tools with a few keystrokes
 cask "raycast"
 # Terminal multiplexer with persistent sessions
@@ -115,6 +117,8 @@ cask "spotify"
 cask "steam"
 # Text editor for code, markup and prose
 cask "sublime-text"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
 # Multimedia player
 cask "vlc"
 # Native desktop client for WhatsApp
