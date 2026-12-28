@@ -10,4 +10,5 @@ tmp
 .positron
 *~
 .env
+.Renviron
 **/.claude/.cc-writes/

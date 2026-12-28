@@ -105,6 +105,17 @@ peek() {
 }
 alias -s {csv,parquet,json}=peek
 
+# API keys live in the login Keychain, one item per variable name. Load them
+# for one command only: with-keys NAME_API_KEY [...] command [args]
+with-keys() (
+  while [[ $1 == *_API_KEY ]]; do
+    value=$(security find-generic-password -s "$1" -w) || exit
+    export "$1=$value"
+    shift
+  done
+  "$@"
+)
+
 # zoxide: z jumps to a directory you have visited, zi picks one with fzf
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 

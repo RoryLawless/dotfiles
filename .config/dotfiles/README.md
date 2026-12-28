@@ -36,12 +36,16 @@ imap-backup LaunchAgents at `~/Library/LaunchAgents/com.borg.backup.plist` and
 
 `~/.daily-backup` holds the borg backup patterns and its own README.
 
-Seven files hold secrets or machine-specific settings and are excluded from
-git in `~/.cfg/info/exclude`: `~/.Renviron`, `~/.config/.env`,
+Six files hold secrets or machine-specific settings and are excluded from
+git in `~/.cfg/info/exclude`: `~/.Renviron`,
 `~/.config/zsh/local.zsh` and `~/.config/git/config.local`, plus
 `repositories.yaml`, `pushover-token` and `pushover-user` in `~/.daily-backup`. The install script maintains the exclude list.
 `~/.imap-email-backup` holds the imap-backup configuration and mail data and
 is never added to the repository.
+
+API keys are stored in the login Keychain under their variable names, not in a
+file. Add one with `security add-generic-password -a "$USER" -s NAME -w`, and
+run a command that needs it with `with-keys NAME command`.
 
 ## New machine
 
@@ -65,7 +69,8 @@ Then finish by hand:
 3. Switch the remote to SSH:
    `config remote set-url origin git@github.com:RoryLawless/dotfiles.git`
 4. Restore `~/.Renviron`, and the backup's `repositories.yaml`, `pushover-token`
-   and `pushover-user` in `~/.daily-backup`, with mode 600.
+   and `pushover-user` in `~/.daily-backup`, with mode 600. Add any API keys to
+   the Keychain.
 5. Register the Borg LaunchAgent as described in `~/.daily-backup/README.md`
    and set up the IMAP LaunchAgent as described below.
 6. Install R with `rig add release` if the machine has no R installation.
