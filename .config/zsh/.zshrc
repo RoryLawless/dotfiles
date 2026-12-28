@@ -51,12 +51,14 @@ zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/compcache"
 autoload -Uz compinit
 zcompdump="$XDG_CACHE_HOME/zsh/zcompdump"
 [[ -d ${zcompdump:h} ]] || mkdir -p "${zcompdump:h}"
-if [[ -n $zcompdump(#qN.mh+24) ]]; then
-  compinit -d "$zcompdump"       # dump older than a day: full rescan
+zcompdump_fresh=( ${zcompdump}(Nmh-24) )
+if (( $#zcompdump_fresh )); then
+  compinit -C -d "$zcompdump"    # checked within a day: trust the cached dump
 else
-  compinit -C -d "$zcompdump"    # otherwise trust the cached dump
+  compinit -d "$zcompdump"       # missing or older: full check
+  touch "$zcompdump"             # compinit leaves an unchanged dump's time alone
 fi
-unset zcompdump
+unset zcompdump zcompdump_fresh
 _comp_options+=(globdots)
 
 # Prompt
@@ -94,7 +96,6 @@ alias config='git --git-dir=$HOME/.cfg/ --work-tree=$HOME/'
 (( $+commands[eza] )) && alias ls='eza --long --header --icons=never --octal-permissions'
 alias python='python3'
 alias update='brew update && brew upgrade --yes && brew cleanup'
-alias positron='open /Applications/Positron.app'
 (( $+commands[bat] )) && alias cat='bat'
 
 # Typing a data file's name prints its first rows

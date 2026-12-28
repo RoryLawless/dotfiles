@@ -84,10 +84,18 @@ if [[ ! -x $brew_prefix/bin/brew ]]; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 eval "$($brew_prefix/bin/brew shellenv zsh)"
-brew bundle install --file="$HOME/.config/homebrew/Brewfile"
+
+# borgbackup-fuse builds against macFUSE, and the Brewfile lists it before the cask.
+brew list --cask macfuse >/dev/null 2>&1 || brew install --cask macfuse ||
+  print -ru2 -- 'Warning: macFUSE did not install.'
+
+# A failure here should not stop the local setup below.
+brew bundle install --file="$HOME/.config/homebrew/Brewfile" ||
+  print -ru2 -- 'Warning: some Brewfile entries failed. Rerun this script after fixing them.'
 
 # Restore the tracked global tools and their zsh completion links.
-zsh "$HOME/.config/dotfiles/sync-pixi.zsh"
+zsh "$HOME/.config/dotfiles/sync-pixi.zsh" ||
+  print -ru2 -- 'Warning: Pixi tools were not restored. Rerun sync-pixi.zsh later.'
 
 # 5. Untracked local files: templates if absent, and the symlink that lets
 #    borgmatic find its configuration without -c.
