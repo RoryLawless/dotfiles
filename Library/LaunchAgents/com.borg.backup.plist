@@ -6,7 +6,7 @@
     <string>com.borg.backup</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/opt/homebrew/bin/borgmatic</string>
+        <string>/Users/rory/Applications/BorgBackup.app/Contents/MacOS/borg-backup</string>
         <string>--config</string>
         <string>/Users/rory/.daily-backup/borgmatic.yaml</string>
         <string>create</string>
