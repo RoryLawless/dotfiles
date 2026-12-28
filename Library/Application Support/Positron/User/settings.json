@@ -8,11 +8,16 @@
     "[r]": {
         "editor.defaultFormatter": "Posit.air-vscode"
     },
+    "accessibility.signalOptions.debouncePositionChanges": true,
+    "ai.agentSessions.enabled": true,
     "ai.mcp.enabled": true,
     "ai.mcp.statusBar": true,
+    "air.executablePath": "/Users/rory/.config/pixi/bin/air",
+    "air.executableStrategy": "path",
+    "assistant.cacheKeepaliveWidget": true,
     "assistant.previewFeatures": true,
     "claudeCode.hideOnboarding": true,
-    "claudeCode.preferredLocation": "panel",
+    "claudeCode.newLook": true,
     "console.showNotebookConsoleActions": true,
     "console.showNotebookConsoles": true,
     "dataExplorer.enablePreview": true,
@@ -44,6 +49,7 @@
     },
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true,
+    "git.addAICoAuthor": "chatAndAgent",
     "git.autofetch": true,
     "git.blame.editorDecoration.enabled": true,
     "git.blame.ignoreWhitespace": true,
@@ -54,10 +60,12 @@
     "git.suggestions.model": [
         "mistral-large-4"
     ],
-    "github.copilot.enable": {
-        "*": false
-    },
-    "github.copilot.nextEditSuggestions.enabled": false,
+    "interpreters.languageOrder": [
+        "r",
+        "python"
+    ],
+    "jarl.executablePath": "/Users/rory/.config/pixi/bin/jarl",
+    "jarl.executableStrategy": "path",
     "nextEditSuggestions.enabled": {
         "*": false
     },
@@ -83,8 +91,14 @@
     "python.terminal.shellIntegration.enabled": true,
     "quarto.embeddedLanguageFeatures.native": true,
     "quarto.inlineOutput.enabled": true,
+    "quarto.path": "/Users/rory/.config/pixi/bin/quarto",
     "ruff.format.preview": true,
-    "terminal.external.osxExec": "Ghostty.app",
+    "ruff.lint.preview": true,
+    "ruff.path": [
+        "/Users/rory/.config/pixi/bin/ruff"
+    ],
+    "sql.enabled": true,
+    "terminal.external.osxExec": "Rex.app",
     "terminal.integrated.defaultProfile.osx": "zsh",
     "terminal.integrated.smoothScrolling": true,
     "terminal.integrated.suggest.enabled": true,
@@ -92,29 +106,15 @@
         "lsp": true
     },
     "ty.completions.completeFunctionParentheses": true,
-    "window.autoDetectColorScheme": true,
-    "window.commandCenter": true,
-    "workbench.editor.highlightModifiedTabs": true,
-    "workbench.keybindings.rstudioKeybindings": true,
-    "workbench.preferredDarkColorTheme": "Dark 2026",
-    "workbench.preferredLightColorTheme": "Light 2026",
-    "workbench.settings.alwaysShowAdvancedSettings": true,
-    "git.addAICoAuthor": "chatAndAgent",
-    "air.executableStrategy": "path",
-    "air.executablePath": "/Users/rory/.config/pixi/bin/air",
-    "jarl.executableStrategy": "path",
-    "jarl.executablePath": "/Users/rory/.config/pixi/bin/jarl",
-    "ruff.path": [
-        "/Users/rory/.config/pixi/bin/ruff"
-    ],
-    "ruff.lint.preview": true,
     "ty.path": [
         "/Users/rory/.config/pixi/bin/ty"
     ],
-    "quarto.path": "/Users/rory/.config/pixi/bin/quarto",
-    "accessibility.signalOptions.debouncePositionChanges": true,
-    "ai.agentSessions.enabled": true,
-    "sql.enabled": true,
+    "window.autoDetectColorScheme": true,
+    "window.commandCenter": true,
+    "workbench.editor.highlightModifiedTabs": true,
     "workbench.editor.useModal": "off",
-    "assistant.cacheKeepaliveWidget": true
+    "workbench.keybindings.rstudioKeybindings": true,
+    "workbench.preferredDarkColorTheme": "Dark 2026",
+    "workbench.preferredLightColorTheme": "Light 2026",
+    "workbench.settings.alwaysShowAdvancedSettings": true
 }

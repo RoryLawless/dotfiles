@@ -17,8 +17,10 @@ Commits are signed with the SSH key at `~/.ssh/git-personal`.
 variables and points `ZDOTDIR` at `~/.config/zsh`, which holds `.zprofile`
 (Homebrew, PATH, tool environment variables) and `.zshrc` (interactive setup).
 `XDG_CACHE_HOME` is set explicitly to `~/.cache`, the default, because
-`.zshrc` and `sync-pixi.zsh` build cache paths from it and GUI and launchd
-processes, which do not read `.zshenv`, fall back to the same directory.
+`.zshrc` and `sync-pixi.zsh` build cache paths from it, and processes that
+never read `.zshenv` fall back to the same directory. A launchd job reads shell
+files only if it starts a shell: the IMAP job runs `zsh -lc`, which reads
+`.zshenv` and `.zprofile`, and the Borg job starts no shell.
 `~/.config/zsh/local.zsh` is untracked and is sourced near the end of `.zshrc`
 for machine-specific settings.
 
@@ -26,8 +28,8 @@ for machine-specific settings.
 Identity and signing key are in `config.local` next to them, untracked.
 
 `~/.config/homebrew` holds the Brewfile and `brew.env`. Emacs, air,
-jarl, cookiecutter, karabiner and ghostty are configured under `~/.config` as
-well. Positron settings are tracked at
+jarl and cookiecutter are configured under `~/.config` as well. Positron
+settings are tracked at
 `~/Library/Application Support/Positron/User/settings.json`, and the borg and
 imap-backup LaunchAgents at `~/Library/LaunchAgents/com.borg.backup.plist` and
 `com.rory.imap-backup.daily.plist`.

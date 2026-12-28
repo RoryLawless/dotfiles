@@ -63,8 +63,6 @@ for rule in \
   .config/zsh/local.zsh \
   .config/zsh/.zsh_sessions/ \
   .config/git/config.local \
-  .config/karabiner/automatic_backups/ \
-  .config/karabiner/assets/ \
   .config/emacs/elpa/ \
   .config/emacs/auto-save-list/ \
   .config/emacs/eln-cache/ \
