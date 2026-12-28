@@ -70,7 +70,9 @@ for rule in \
   .config/emacs/auto-save-list/ \
   .config/emacs/eln-cache/ \
   .config/borgmatic/config.yaml \
-  .daily-backup/borgmatic.yaml \
+  .daily-backup/repositories.yaml \
+  .daily-backup/pushover-token \
+  .daily-backup/pushover-user \
   .Renviron \
   .cfg-backup/
 do
@@ -121,7 +123,7 @@ cat <<'EOF'
 Done. Finish by hand (details in ~/.config/dotfiles/README.md):
   - Fill in ~/.config/git/config.local.
   - Restore ~/.ssh/git-personal (the commit signing key), then switch origin to SSH.
-  - Restore ~/.Renviron and ~/.daily-backup/borgmatic.yaml, then register the backup LaunchAgent.
+  - Restore ~/.Renviron and the three files listed in ~/.daily-backup/README.md, then set up backups.
   - Install R with `rig add release` if this machine has no R installation.
   - Open a new terminal.
 EOF

@@ -7,10 +7,14 @@ for Messages and the protected preference files.
 
 ## Files
 
-`~/.daily-backup/borgmatic.yaml` is the borgmatic configuration. It names the
-repository and the passphrase command, so it is untracked and mode 600.
+`~/.daily-backup/borgmatic.yaml` is the borgmatic configuration and is tracked.
+It includes the repository address from `repositories.yaml`, which is untracked
+and mode 600.
 `~/.config/borgmatic/config.yaml` is a symlink to it, created by the install
 script, so borgmatic needs no `-c`.
+The Pushover application token and user key are in `pushover-token` and
+`pushover-user` in the same directory, one value per file, untracked and mode
+600. The configuration reads them with `{credential file ...}`.
 `~/.daily-backup/borg-exclude` holds the include and exclude patterns and is
 tracked. `~/Library/LaunchAgents/com.borg.backup.plist` is the schedule and is
 tracked too. `borg-backup.c` is the source of the app and `build-app.sh` builds
@@ -80,7 +84,8 @@ used.
 
 ## New machine
 
-Install borgmatic from the Brewfile and restore `borgmatic.yaml` with mode 600.
+Install borgmatic from the Brewfile and restore `repositories.yaml`, `pushover-token`
+and `pushover-user` with mode 600.
 Build the app, then add `~/Applications/BorgBackup.app` under System Settings >
 Privacy & Security > Full Disk Access. Register the plist, which the dotfiles
 checkout puts in place:
