@@ -19,7 +19,7 @@ variables and points `ZDOTDIR` at `~/.config/zsh`, which holds `.zprofile`
 `XDG_CACHE_HOME` is set explicitly to `~/.cache`, the default, because
 `.zshrc` and `sync-pixi.zsh` build cache paths from it, and processes that
 never read `.zshenv` fall back to the same directory. A launchd job reads shell
-files only if it starts a shell: the IMAP job runs `zsh -lc`, which reads
+files only if it starts a shell: the IMAP job runs a login zsh, which reads
 `.zshenv` and `.zprofile`, and the Borg job starts no shell.
 `~/.config/zsh/local.zsh` is untracked and is sourced near the end of `.zshrc`
 for machine-specific settings.
@@ -81,10 +81,18 @@ Then finish by hand:
 
 ### IMAP backup
 
-The Brewfile installs `imap-backup`. The LaunchAgent uses
-`/opt/homebrew/bin/imap-backup` and paths under `/Users/rory`. Adjust the
-plist paths before registering it if your Homebrew prefix or home directory
+The Brewfile installs `imap-backup`. The LaunchAgent runs
+`~/.daily-backup/imap-backup.zsh`, which sends a Pushover notification if the
+backup fails, using `pushover-token` and `pushover-user` from the same
+directory. The plist and script use `/opt/homebrew` and `/Users/rory`. Adjust
+the paths before registering the job if your Homebrew prefix or home directory
 differs.
+
+To test the notification, give the script an env file that does not exist:
+
+```sh
+zsh ~/.daily-backup/imap-backup.zsh /nonexistent
+```
 
 Create `~/.imap-email-backup/logs`. Restore
 `~/.imap-email-backup/imap-backup.env` with mode 600. It contains these shell
@@ -176,7 +184,7 @@ rupdate --help      # Show help
     set -e
     for file in ~/.zshenv ~/.config/zsh/.zprofile ~/.config/zsh/.zshrc \
         ~/.config/dotfiles/install.sh ~/.config/dotfiles/sync-pixi.zsh \
-        ~/.config/dotfiles/tests/test-backup.zsh; do
+        ~/.config/dotfiles/tests/test-backup.zsh ~/.daily-backup/imap-backup.zsh; do
         zsh -n "$file"
     done
     emacs --batch -l ~/.config/emacs/init.el

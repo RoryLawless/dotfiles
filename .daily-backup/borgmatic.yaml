@@ -61,12 +61,12 @@ pushover:
   token: "{credential file /Users/rory/.daily-backup/pushover-token}"
   user: "{credential file /Users/rory/.daily-backup/pushover-user}"
   finish:
-    message: The backup job has finished.
-    title: Backup job finished.
+    message: Completed without errors. See ~/Library/Logs/borg/borg-backup-out.log and borg-backup-err.log
+    title: Borg backup finished.
     priority: 0
   fail:
-    message: The backup job has failed.
-    title: Backup job failed.
+    message: borgmatic reported an error. See ~/Library/Logs/borg/borg-backup-err.log
+    title: Borg backup failed.
     priority: 0
   states:
     - finish
