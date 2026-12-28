@@ -10,3 +10,6 @@ R /Users/rory
 - **/*.cache
 - **/*.out
 - **/.cache
+! pp:Users/rory/.npm
+! pp:Users/rory/.positron/extensions
+- **/renv/library

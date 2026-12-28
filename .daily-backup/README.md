@@ -36,7 +36,7 @@ backup excludes that directory.
 
 At 19:00 the app runs this, with `/opt/homebrew/bin` on PATH:
 
-    /opt/homebrew/bin/borgmatic --config /Users/rory/.daily-backup/borgmatic.yaml create prune compact
+    /opt/homebrew/bin/borgmatic --config /Users/rory/.daily-backup/borgmatic.yaml create prune compact check
 
 The arguments are set in `borg-backup.c`, not in the plist. After changing them,
 run `zsh ~/.daily-backup/build-app.sh`, then remove the app from Full Disk Access

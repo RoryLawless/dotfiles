@@ -14,9 +14,10 @@ static pid_t child;
 static void forward(int sig) { if (child > 0) kill(child, sig); }
 
 int main(void) {
-    char *args[] = {"/opt/homebrew/bin/borgmatic",
+    char *args[] = {"/usr/bin/caffeinate", "-i",
+                    "/opt/homebrew/bin/borgmatic",
                     "--config", "/Users/rory/.daily-backup/borgmatic.yaml",
-                    "create", "prune", "compact", NULL};
+                    "create", "prune", "compact", "check", NULL};
     int err = posix_spawn(&child, args[0], NULL, NULL, args, environ);
     if (err) {
         fprintf(stderr, "borg-backup: %s\n", strerror(err));
