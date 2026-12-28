@@ -19,7 +19,8 @@ included=(.Rprofile .config/zsh/.zshrc .config/pixi/manifests/pixi-global.toml D
 excluded=(Downloads/check.txt Library/Caches/check.txt Documents/check.log .config/pixi/envs/ruff/bin/ruff
   'Library/Application Support/OtherApp/check.txt'
   'Library/Application Support/Positron/Cache/check.txt'
-  'Library/PreferencesOther/check.txt')
+  'Library/PreferencesOther/check.txt'
+  .npm/check.txt .positron/extensions/check.txt repos/project/renv/library/check.txt)
 for relative in "${included[@]}" "${excluded[@]}"; do
   target="$fixture_home/$relative"
   mkdir -p -- "${target:h}"
